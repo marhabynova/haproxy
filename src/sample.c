@@ -2109,14 +2109,14 @@ static int sample_conv_2dec(const struct arg *args, struct sample *smp, void *pr
 {
 	struct buffer *trash = get_trash_chunk_sz(smp->data.u.str.data);
 	const int last = args[2].data.sint ? smp->data.u.str.data - args[1].data.sint + 1 : smp->data.u.str.data;
-	int max_size;
+	size_t max_size;
 	int i;
 	int start;
 	int ptr = 0;
 	unsigned long long number;
 	char *pos;
 
-	if (!trash)
+	if (!trash || trash->size < 2 || args[0].data.str.data > trash->size - 2)
 		return 0;
 	max_size = trash->size - 2;
 	trash->data = 0;
